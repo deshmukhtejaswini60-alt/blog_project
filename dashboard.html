@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+<h3>Your Posts</h3>
+{% for post in posts %}
+    {% if post.author == session.username %}
+        <article>
+            <h4>{{ post.title }}</h4>
+            <p>{{ post.content }}</p>
+        </article>
+    {% endif %}
+{% endfor %}
+{% endblock %}
